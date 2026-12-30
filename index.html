@@ -40,7 +40,7 @@ body {
             rgba(5, 2, 10, .25),
             rgba(5, 2, 10, .45)
         ),
-        url("djarum4d-welcome-background.webp")
+        url("assets/djarum4d-welcome-background.webp")
         center center / cover fixed no-repeat;
 
     background-color: #08030d;
@@ -702,7 +702,7 @@ tbody tr:last-child td {
 body {
     background:
         linear-gradient(135deg, rgba(1, 19, 22, .45), rgba(0, 38, 39, .52)),
-        url("djarum4d-welcome-background.webp") center center / cover fixed no-repeat;
+        url("assets/djarum4d-welcome-background.webp") center center / cover fixed no-repeat;
     background-color: #031c20;
 }
 .topbar { margin-bottom: 24px; }
@@ -845,7 +845,7 @@ body{height:100vh;min-height:0;overflow:hidden;padding:16px 16px 16px 224px;tran
 body.hs-tayo{--hs-accent:#ff343d;--hs-glow:rgba(255,52,61,.35);background:linear-gradient(rgba(10,0,0,.35),rgba(10,0,0,.55)),url('assets/tayo4d-bg-natal2026.webp') center/cover fixed no-repeat}
 body.hs-bigo{--hs-accent:#16bfff;--hs-glow:rgba(22,191,255,.35);background:linear-gradient(rgba(0,5,20,.35),rgba(0,5,20,.55)),url('assets/bigo4d-bg-natal2026.webp') center/cover fixed no-repeat}
 body.hs-ayu{--hs-accent:#ff245e;--hs-glow:rgba(255,36,94,.35);background:linear-gradient(rgba(20,0,8,.35),rgba(20,0,8,.55)),url('assets/ayutogel-bg-natal2026.webp') center/cover fixed no-repeat}
-body.hs-djarum{--hs-accent:#21d6a0;--hs-glow:rgba(33,214,160,.35);background:linear-gradient(rgba(0,15,12,.35),rgba(0,15,12,.55)),url('assets/djarum4d-welcome-background.webp') center/cover fixed no-repeat}
+body.hs-djarum{--hs-accent:#21d6a0;--hs-glow:rgba(33,214,160,.35);background:linear-gradient(rgba(0,15,12,.35),rgba(0,15,12,.55)),url('./djarum4d-welcome-background.webp') center/cover fixed no-repeat}
 .topbar{margin-bottom:10px}.header-title{margin-bottom:12px}.main-panel{max-height:calc(100vh - 150px);overflow:hidden}.table-responsive{max-height:calc(100vh - 410px);overflow:auto}.footer{display:none}
 /* Requested sections removed from view; underlying nodes stay for legacy JS compatibility */
 .input-section .input-label:has(+ textarea#inputData),textarea#inputData,.up-box,.button-group .btn-process{display:none!important}
@@ -858,12 +858,195 @@ label.input-label:has(+ select#situsCari),
     display: none !important;
 }
 
+
+/* LOGIN CAPTCHA: keep the full panel within one desktop viewport */
+@media (min-width: 761px) {
+  html, body { height:100%; min-height:100%; overflow:hidden; }
+  body { padding-top:14px; padding-bottom:12px; }
+  .topbar { margin-bottom:7px; }
+  .welcome { margin-bottom:4px; }
+  .header-title { margin-bottom:8px; }
+  .main-panel {
+    max-height:calc(100vh - 205px);
+    overflow:hidden;
+    padding:14px 18px;
+  }
+  .panel-heading { margin-bottom:10px; }
+  .input-section { gap:10px; }
+  #panelLogin:not([hidden]) {
+    display:grid;
+    grid-template-columns:150px repeat(3,minmax(110px,1fr)) repeat(2,minmax(105px,.85fr));
+    align-items:center;
+    gap:8px;
+    margin:10px 0 8px;
+    width:100%;
+  }
+  #panelLogin img {
+    width:150px;
+    height:40px;
+    min-height:40px;
+    object-fit:contain;
+    margin:0;
+  }
+  #panelLogin input {
+    min-width:0;
+    height:42px;
+    padding:8px 10px;
+    font-size:12px;
+    border-radius:10px;
+  }
+  #panelLogin button {
+    min-width:0;
+    height:42px;
+    padding:8px 10px;
+    font-size:11px;
+    white-space:nowrap;
+    border-radius:10px;
+  }
+  .main-panel .table-responsive {
+    max-height:calc(100vh - 485px);
+    overflow:auto;
+  }
+}
+@media (max-width:1100px) and (min-width:761px) {
+  #panelLogin:not([hidden]) {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  #panelLogin img { width:100%; }
+}
+
+
+/* BIGO4D temporarily hidden from sidebar; all code and functionality retained */
+.hs-nav button[data-hs-site="bigo4d"] {
+  display: none !important;
+}
+
+
+/* Overview daily summary */
+#hsOverview{display:none;position:fixed;z-index:20;left:212px;right:0;top:0;bottom:0;padding:24px 26px 18px;color:#eaffff;background:linear-gradient(90deg,rgba(0,10,16,.25),rgba(0,10,16,.12)),url('assets/dashboard-hs-overview.webp') center/cover no-repeat;overflow:auto}
+#hsOverview.show{display:flex;flex-direction:column;gap:16px}
+.hs-ov-head{display:flex;justify-content:space-between;align-items:center;gap:18px}.hs-ov-kicker{font-size:11px;letter-spacing:3px;color:#55e9df;font-weight:900}
+.hs-ov-head h1{font-size:clamp(24px,2.4vw,36px);margin:5px 0;color:#f1ffff}.hs-ov-head p{margin:0;color:#a7d6d2;font-size:13px}
+.hs-ov-date{display:flex;align-items:center;gap:10px;border:1px solid #39cbbb;border-radius:18px;padding:10px 12px;background:rgba(0,25,28,.9)}.hs-ov-date label{font-size:11px;font-weight:900;color:#55e9df;white-space:nowrap}.hs-ov-date input{background:#06191c;color:#fff;border:1px solid #286a69;border-radius:10px;padding:10px}.hs-ov-date button{background:#08b8ad;color:#00191a;border:0;border-radius:10px;padding:12px 16px;font-weight:900;cursor:pointer}
+.hs-ov-total{display:flex;align-items:center;gap:22px;border:1px solid #36d8d0;border-radius:26px;padding:24px 30px;min-height:145px;background:rgba(0,24,29,.94);box-shadow:0 0 25px #00b9ae22}.hs-ov-icon{width:72px;height:72px;border:2px solid #4cefe4;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#50f5eb}.hs-ov-total h2{font-size:clamp(22px,2vw,32px);margin:0}.hs-ov-total p{margin:7px 0 0;color:#80c9c3}.hs-ov-total strong{margin-left:auto;font-size:clamp(54px,6vw,88px);line-height:1;color:#6cfff2;text-shadow:0 0 20px #00d8ca}.hs-ov-total>span{border:1px solid #2dd7cb;border-radius:30px;padding:10px 16px;color:#6ef5e9;font-size:12px;font-weight:900}
+.hs-ov-sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.hs-ov-site{min-width:0;text-align:left;border:1px solid var(--ovc);border-radius:18px;padding:20px;background:rgba(0,14,20,.94);color:#eaffff;cursor:pointer}.hs-ov-site b{font-size:16px;color:var(--ovc)}.hs-ov-site small{float:right;font-size:9px;letter-spacing:1px;color:#7da8a5}.hs-ov-site strong{display:block;font-size:52px;line-height:1.2;margin:12px 0;color:var(--ovc);text-shadow:0 0 18px var(--ovc)}.hs-ov-site p{font-size:11px;color:#8bb5b2;margin:8px 0 0}.hs-ov-site.djarum{--ovc:#42ead0}.hs-ov-site.tayo{--ovc:#ff405b}.hs-ov-site.bigo{--ovc:#4c9eff}.hs-ov-site.ayu{--ovc:#f22957}
+.hs-ov-bottom{display:flex;justify-content:space-around;align-items:center;border:1px solid #2bcfc6;border-radius:22px;padding:12px;background:rgba(0,20,24,.94);min-height:115px}.hs-ov-ring{width:96px;height:96px;border:2px solid #36e6d9;border-radius:50%;box-shadow:0 0 20px #00e1d755;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#001316}.hs-ov-ring span{font-size:25px;font-weight:900;color:#6efff2}.hs-ov-ring small{font-size:9px;color:#83c9c3;letter-spacing:1px}.hs-ov-note{font-size:11px;color:#9abbb7;margin:0}
+body.hs-overview-mode{overflow:hidden}body.hs-overview-mode>.topbar,body.hs-overview-mode>.welcome,body.hs-overview-mode>.header-title,body.hs-overview-mode>.main-panel,body.hs-overview-mode>.footer{display:none!important}
+@media(max-width:900px){#hsOverview{left:212px;padding:16px}.hs-ov-sites{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-ov-head{align-items:flex-start;flex-direction:column}}
+
+
+/* FINAL LAYOUT FIX — dashboard HS */
+@media (min-width:761px){
+  html,body{height:100vh!important;min-height:100vh!important;overflow:hidden!important}
+  .input-section{grid-template-columns:minmax(0,1fr) 150px!important;gap:14px!important;align-items:end!important}
+  .input-section>div:first-child{min-width:0!important}
+  .right-controls{width:150px!important;min-width:150px!important;justify-content:flex-end!important;gap:10px!important;padding:0 0 6px!important}
+  .button-group{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+  .button-group .btn{min-height:54px!important;width:100%!important;padding:8px 6px!important;font-size:11px!important}
+  #panelLogin:not([hidden]){width:100%!important;grid-template-columns:150px repeat(3,minmax(90px,1fr)) 125px 110px!important;gap:8px!important}
+  #panelLogin img{width:150px!important;max-width:150px!important;height:42px!important}
+  #panelLogin input,#panelLogin button{min-width:0!important;height:42px!important;font-size:11px!important;padding:8px 9px!important}
+  .main-panel{max-height:calc(100vh - 190px)!important;overflow:hidden!important}
+  .main-panel .table-responsive{max-height:calc(100vh - 480px)!important;overflow:auto!important}
+}
+@media (max-width:1100px) and (min-width:761px){
+  .input-section{grid-template-columns:minmax(0,1fr) 125px!important}
+  .right-controls{width:125px!important;min-width:125px!important}
+  #panelLogin:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #panelLogin img{width:100%!important;max-width:none!important}
+}
+#hsOverview{
+  left:212px!important;right:0!important;width:calc(100vw - 212px)!important;
+  padding:24px 26px 18px!important;box-sizing:border-box!important;
+  align-items:stretch!important;overflow:hidden!important;
+  background:linear-gradient(90deg,rgba(0,10,16,.22),rgba(0,10,16,.10)),url('assets/dashboard-hs-overview.webp') center/cover no-repeat!important;
+}
+#hsOverview.show{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:16px!important}
+#hsOverview .hs-ov-head,#hsOverview .hs-ov-total,#hsOverview .hs-ov-sites,#hsOverview .hs-ov-bottom{width:100%!important;flex:none!important}
+#hsOverview .hs-ov-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+#hsOverview .hs-ov-total{min-height:145px!important}
+#hsOverview .hs-ov-sites{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#hsOverview .hs-ov-bottom{min-height:115px!important}
+#hsOverview .hs-ov-note{margin-top:0!important}
+body.hs-overview-mode{overflow:hidden!important}
+body.hs-overview-mode>#statusSesi{display:none!important}
+body.hs-overview-mode>.topbar,body.hs-overview-mode>.welcome,body.hs-overview-mode>.header-title,body.hs-overview-mode>.main-panel,body.hs-overview-mode>.footer{display:none!important}
+@media(max-height:760px) and (min-width:761px){
+ #hsOverview{padding-top:16px!important;padding-bottom:12px!important;gap:11px!important}
+ #hsOverview .hs-ov-total{min-height:120px!important;padding:18px 24px!important}
+ #hsOverview .hs-ov-sites .hs-ov-site{min-height:150px!important;padding:15px!important}
+ #hsOverview .hs-ov-bottom{min-height:90px!important;padding:8px!important}
+ #hsOverview .hs-ov-ring{width:74px!important;height:74px!important}
+}
+
+
+/* CAPTCHA OPEN STATE: compact two-row layout without pushing the results off-screen */
+@media (min-width:761px){
+  body.hs-login-open .main-panel{
+    max-height:calc(100vh - 175px)!important;
+    padding:12px 16px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:0!important;
+  }
+  body.hs-login-open .panel-heading{margin-bottom:8px!important;flex:none!important}
+  body.hs-login-open .input-section{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 150px!important;
+    gap:12px!important;
+    align-items:start!important;
+    flex:none!important;
+  }
+  body.hs-login-open .kode-bar{
+    grid-template-columns:minmax(180px,1fr) auto auto!important;
+    gap:8px!important;
+    margin-bottom:8px!important;
+  }
+  body.hs-login-open .kode-bar input{height:44px!important;min-width:0!important}
+  body.hs-login-open .kode-bar .btn{height:44px!important;min-height:44px!important;padding:8px 13px!important}
+  body.hs-login-open #panelLogin:not([hidden]){
+    display:grid!important;
+    grid-template-columns:145px repeat(3,minmax(0,1fr)) 120px 105px!important;
+    align-items:center!important;
+    gap:8px!important;
+    margin:8px 0 0!important;
+    width:100%!important;
+  }
+  body.hs-login-open #panelLogin img,
+  body.hs-login-open #panelLogin input,
+  body.hs-login-open #panelLogin button{height:42px!important;min-height:42px!important;min-width:0!important;margin:0!important}
+  body.hs-login-open #panelLogin img{width:145px!important;max-width:145px!important;object-fit:contain!important}
+  body.hs-login-open #panelLogin input{padding:7px 9px!important;font-size:11px!important}
+  body.hs-login-open #panelLogin button{padding:7px 8px!important;font-size:10px!important;white-space:nowrap!important}
+  body.hs-login-open .right-controls{padding:0!important;align-self:end!important}
+  body.hs-login-open .button-group{grid-template-columns:1fr!important;gap:8px!important}
+  body.hs-login-open .button-group .btn{height:48px!important;min-height:48px!important}
+  body.hs-login-open .separator{margin:10px 0!important;flex:none!important}
+  body.hs-login-open .table-panel{min-height:0!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+  body.hs-login-open .table-responsive{max-height:none!important;min-height:0!important;flex:1 1 auto!important;overflow:auto!important}
+}
+@media (max-width:1100px) and (min-width:761px){
+  body.hs-login-open #panelLogin:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  body.hs-login-open #panelLogin img{width:100%!important;max-width:none!important}
+}
+
 </style>
 </head>
 
 <body class="hs-djarum">
 <aside class="hs-sidebar" id="hsSidebar"><div class="hs-brand"><img src="https://djarum4d.sayurkol.net/favicon.png" alt="HS"><b>DASHBOARD HS</b></div><nav class="hs-nav"><button type="button" data-hs-site="overview" class="active">⌂ &nbsp; OVERVIEW</button><button type="button" data-hs-site="regc">✦ &nbsp; DJARUM4D</button><button type="button" data-hs-site="tayo4d">♛ &nbsp; TAYO4D</button><button type="button" data-hs-site="bigo4d">◈ &nbsp; BIGO4D</button><button type="button" data-hs-site="ayutogel">❖ &nbsp; AYUTOGEL</button></nav><div class="hs-side-foot">BONUS MAHJONG MANAGEMENT</div></aside>
-<section class="hs-overview show" id="hsOverview"><div class="hs-overview-card"><h1>DASHBOARD HS</h1><p>Selamat datang di pusat pengelolaan bonus Mahjong. Pilih situs pada sidebar untuk membuka panel dan tema masing-masing.</p></div></section>
+<section class="hs-overview show" id="hsOverview">
+<div class="hs-ov-head"><div><div class="hs-ov-kicker">DASHBOARD HS • MULTI SITE CONTROL</div><h1>Overview Transaksi Harian</h1><p>Jumlah data / Round ID yang berhasil diproses dari setiap situs.</p></div>
+<div class="hs-ov-date"><label for="hsOverviewDate">PILIH TANGGAL</label><input type="date" id="hsOverviewDate"><button type="button" id="hsOverviewRefresh">TAMPILKAN</button></div></div>
+<div class="hs-ov-total"><div class="hs-ov-icon">▤</div><div><h2>TOTAL TRANSAKSI</h2><p id="hsOverviewDateLabel">Rekap tanggal hari ini</p></div><strong id="hsTotalCount">0</strong><span>TRANSAKSI</span></div>
+<div class="hs-ov-sites">
+<button type="button" class="hs-ov-site djarum" data-open-site="regc"><b>✦ DJARUM4D</b><small>HIJAU TOSCA</small><strong id="hsCountRegc">0</strong><p>Total transaksi pada tanggal terpilih</p></button>
+<button type="button" class="hs-ov-site tayo" data-open-site="tayo4d"><b>✦ TAYO4D</b><small>MERAH TERANG</small><strong id="hsCountTayo">0</strong><p>Total transaksi pada tanggal terpilih</p></button>
+<button type="button" class="hs-ov-site bigo" data-open-site="bigo4d"><b>✦ BIGO4D</b><small>BIRU</small><strong id="hsCountBigo">0</strong><p>Total transaksi pada tanggal terpilih</p></button>
+<button type="button" class="hs-ov-site ayu" data-open-site="ayutogel"><b>✦ AYUTOGEL</b><small>MERAH DARAH</small><strong id="hsCountAyu">0</strong><p>Total transaksi pada tanggal terpilih</p></button></div>
+<div class="hs-ov-bottom"><div class="hs-ov-ring"><span id="hsRingTotal">0</span><small>TOTAL</small></div><div class="hs-ov-ring"><span id="hsRingDjarum">0</span><small>DJARUM</small></div><div class="hs-ov-ring"><span id="hsRingTayo">0</span><small>TAYO</small></div></div>
+<p class="hs-ov-note">Hitungan harian dipisahkan berdasarkan tanggal. Round ID yang sama pada situs yang sama tidak dihitung dua kali. Data tersimpan pada browser ini.</p>
+</section>
 
 <div id="statusSesi" class="status-sesi">Mengecek session...</div>
 
@@ -889,7 +1072,7 @@ label.input-label:has(+ select#situsCari),
 
 <div class="header-title">
 
-    <h1>✦ Welcome <span>Djarum4D</span></h1>
+    <h1>✦ Welcome <span id="hsWelcomeSite">Djarum4D</span></h1>
 
     <div class="period">
         <span class="active">Hari ini</span>
@@ -1340,6 +1523,7 @@ function processDataManual() {
     processedRows = rows;
 
     renderTable(rows);
+    window.hsSaveOverviewTransactions && window.hsSaveOverviewTransactions(rows);
 
     showModal(
         "Proses Berhasil",
@@ -1757,16 +1941,49 @@ modal.addEventListener("click", e => {
 
 \n<script>
 (function(){
- const nav=[...document.querySelectorAll('[data-hs-site]')], overview=document.getElementById('hsOverview'), select=document.getElementById('situsCari');
- const cls={regc:'hs-djarum',tayo4d:'hs-tayo',bigo4d:'hs-bigo',ayutogel:'hs-ayu'};
- function showSite(site){nav.forEach(b=>b.classList.toggle('active',b.dataset.hsSite===site));
-   if(site==='overview'){overview.classList.add('show');document.querySelectorAll('body > .topbar,body > .welcome,body > .header-title,body > .main-panel,body > .footer').forEach(e=>e.style.display='none');return;}
-   overview.classList.remove('show');document.querySelectorAll('body > .topbar,body > .welcome,body > .header-title,body > .main-panel').forEach(e=>e.style.display='');
-   document.body.classList.remove('hs-djarum','hs-tayo','hs-bigo','hs-ayu');document.body.classList.add(cls[site]||'hs-djarum');
-   if(select && select.value!==site){select.value=site;select.dispatchEvent(new Event('change',{bubbles:true}));}
+ const dateInput=document.getElementById('hsOverviewDate'),key='dashboardHS_daily_transactions_v2';
+ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ function read(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+ function refresh(){
+  const date=dateInput.value||today(),rows=read().filter(x=>x.date===date),c={regc:0,tayo4d:0,bigo4d:0,ayutogel:0};
+  rows.forEach(x=>{if(c[x.site]!==undefined)c[x.site]++});
+  const total=Object.values(c).reduce((a,b)=>a+b,0),set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v)};
+  set('hsTotalCount',total);set('hsRingTotal',total);set('hsCountRegc',c.regc);set('hsCountTayo',c.tayo4d);set('hsCountBigo',c.bigo4d);set('hsCountAyu',c.ayutogel);set('hsRingDjarum',c.regc);set('hsRingTayo',c.tayo4d);
+  const label=document.getElementById('hsOverviewDateLabel');if(label)label.textContent='Rekap '+date;
+ }
+ function save(rows){
+  const site=document.getElementById('situsCari')?.value||'regc',date=today(),old=read(),seen=new Set(old.map(x=>x.site+'|'+x.date+'|'+x.ticket));
+  rows.forEach(r=>{const ticket=String(r.ticket||'').trim(),id=site+'|'+date+'|'+ticket;if(ticket&&seen.has(id))return;old.push({site,date,ticket:ticket||('row-'+Date.now()+'-'+Math.random()),userId:r.userId||'-'});seen.add(id)});
+  try{localStorage.setItem(key,JSON.stringify(old))}catch(e){}refresh();
+ }
+ dateInput.value=today();document.getElementById('hsOverviewRefresh')?.addEventListener('click',refresh);
+ window.hsSaveOverviewTransactions=save;window.hsRefreshOverview=refresh;refresh();
+})();
+</script>
+<script>
+(function(){
+ const nav=[...document.querySelectorAll('[data-hs-site]')],overview=document.getElementById('hsOverview'),select=document.getElementById('situsCari'),welcome=document.getElementById('hsWelcomeSite');
+ const cls={regc:'hs-djarum',tayo4d:'hs-tayo',bigo4d:'hs-bigo',ayutogel:'hs-ayu'},names={regc:'Djarum4D',tayo4d:'Tayo4D',bigo4d:'Bigo4D',ayutogel:'AyuTogel'};
+ function showSite(site){
+  nav.forEach(b=>b.classList.toggle('active',b.dataset.hsSite===site));
+  const isOverview=site==='overview';overview.classList.toggle('show',isOverview);document.body.classList.toggle('hs-overview-mode',isOverview);
+  if(isOverview){window.hsRefreshOverview?.();return;}
+  document.querySelectorAll('body > .topbar,body > .welcome,body > .header-title,body > .main-panel,body > .footer').forEach(e=>e.style.display='');
+  document.body.classList.remove('hs-djarum','hs-tayo','hs-bigo','hs-ayu');document.body.classList.add(cls[site]||'hs-djarum');
+  if(welcome)welcome.textContent=names[site]||'Djarum4D';
+  if(select&&select.value!==site){select.value=site;select.dispatchEvent(new Event('change',{bubbles:true}));}
  }
  nav.forEach(b=>b.addEventListener('click',()=>showSite(b.dataset.hsSite)));
- if(select){select.addEventListener('change',()=>{const v=select.value; if(cls[v]){document.body.classList.remove('hs-djarum','hs-tayo','hs-bigo','hs-ayu');document.body.classList.add(cls[v]);nav.forEach(b=>b.classList.toggle('active',b.dataset.hsSite===v));overview.classList.remove('show');}});}
+ document.querySelectorAll('[data-open-site]').forEach(b=>b.addEventListener('click',()=>showSite(b.dataset.openSite)));
+ if(select)select.addEventListener('change',()=>{const v=select.value;if(cls[v]){document.body.classList.remove('hs-djarum','hs-tayo','hs-bigo','hs-ayu');document.body.classList.add(cls[v]);if(welcome)welcome.textContent=names[v]||'Djarum4D';}});
+ showSite('overview');
+ // Keep the welcome site title synchronized and compact the panel only while CAPTCHA is open.
+ const loginPanel=document.getElementById('panelLogin');
+ const syncLoginLayout=()=>document.body.classList.toggle('hs-login-open',!!loginPanel&&!loginPanel.hidden);
+ if(loginPanel){
+   syncLoginLayout();
+   new MutationObserver(syncLoginLayout).observe(loginPanel,{attributes:true,attributeFilter:['hidden','style','class']});
+ }
 })();
 </script>
 
