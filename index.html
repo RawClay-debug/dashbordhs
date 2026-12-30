@@ -841,7 +841,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 body{height:100vh;min-height:0;overflow:hidden;padding:16px 16px 16px 224px;transition:background .25s ease}
 .hs-sidebar{position:fixed;z-index:1000;left:14px;top:14px;bottom:14px;width:194px;padding:16px 12px;border:1px solid color-mix(in srgb,var(--hs-accent) 55%,transparent);border-radius:18px;background:rgba(5,10,18,.88);backdrop-filter:blur(18px);box-shadow:0 0 28px var(--hs-glow);display:flex;flex-direction:column;gap:10px}
 .hs-brand{display:flex;align-items:center;gap:10px;padding:8px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12)}.hs-brand img{width:34px;height:34px;object-fit:contain}.hs-brand b{font-size:14px;letter-spacing:1px;color:#fff}.hs-nav{display:grid;gap:7px}.hs-nav button{width:100%;border:1px solid rgba(255,255,255,.10);border-radius:11px;padding:12px 10px;text-align:left;color:#eaf2ff;background:rgba(255,255,255,.045);font:700 12px Inter,sans-serif;cursor:pointer}.hs-nav button.active,.hs-nav button:hover{border-color:var(--hs-accent);background:linear-gradient(110deg,color-mix(in srgb,var(--hs-accent) 28%,transparent),rgba(255,255,255,.07));box-shadow:0 0 15px var(--hs-glow)}
-.hs-side-foot{margin-top:auto;color:#9caec1;font-size:10px;text-align:center}.hs-overview{display:none;position:fixed;z-index:20;inset:0 0 0 212px;padding:22px;background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(0,0,0,.15)),url('assets/dashboard-hs-overview.webp') center/cover no-repeat;overflow:hidden}.hs-overview.show{display:flex;align-items:flex-end}.hs-overview-card{max-width:680px;padding:20px 24px;border:1px solid rgba(255,215,120,.5);border-radius:18px;background:rgba(5,8,18,.72);backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(255,180,50,.16)}.hs-overview-card h1{font-size:clamp(24px,3vw,42px);color:#ffe2a0;margin-bottom:8px}.hs-overview-card p{color:#f5e8ce;font-size:13px;line-height:1.6}
+.hs-side-foot{margin-top:auto;color:#9caec1;font-size:10px;text-align:center}.hs-overview{display:none;position:fixed;z-index:20;inset:0 0 0 212px;padding:22px;background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(0,0,0,.15)),url('assets/hs-group-overview.png') center/cover no-repeat;overflow:hidden}.hs-overview.show{display:flex;align-items:flex-end}.hs-overview-card{max-width:680px;padding:20px 24px;border:1px solid rgba(255,215,120,.5);border-radius:18px;background:rgba(5,8,18,.72);backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(255,180,50,.16)}.hs-overview-card h1{font-size:clamp(24px,3vw,42px);color:#ffe2a0;margin-bottom:8px}.hs-overview-card p{color:#f5e8ce;font-size:13px;line-height:1.6}
 body.hs-tayo{--hs-accent:#ff343d;--hs-glow:rgba(255,52,61,.35);background:linear-gradient(rgba(10,0,0,.35),rgba(10,0,0,.55)),url('assets/tayo4d-bg-natal2026.webp') center/cover fixed no-repeat}
 body.hs-bigo{--hs-accent:#16bfff;--hs-glow:rgba(22,191,255,.35);background:linear-gradient(rgba(0,5,20,.35),rgba(0,5,20,.55)),url('assets/bigo4d-bg-natal2026.webp') center/cover fixed no-repeat}
 body.hs-ayu{--hs-accent:#ff245e;--hs-glow:rgba(255,36,94,.35);background:linear-gradient(rgba(20,0,8,.35),rgba(20,0,8,.55)),url('assets/ayutogel-bg-natal2026.webp') center/cover fixed no-repeat}
@@ -923,7 +923,7 @@ label.input-label:has(+ select#situsCari),
 
 
 /* Overview daily summary */
-#hsOverview{display:none;position:fixed;z-index:20;left:212px;right:0;top:0;bottom:0;padding:24px 26px 18px;color:#eaffff;background:linear-gradient(90deg,rgba(0,10,16,.25),rgba(0,10,16,.12)),url('assets/dashboard-hs-overview.webp') center/cover no-repeat;overflow:auto}
+#hsOverview{display:none;position:fixed;z-index:20;left:212px;right:0;top:0;bottom:0;padding:24px 26px 18px;color:#eaffff;background:linear-gradient(90deg,rgba(0,10,16,.25),rgba(0,10,16,.12)),url('assets/hs-group-overview.png') center/cover no-repeat;overflow:auto}
 #hsOverview.show{display:flex;flex-direction:column;gap:16px}
 .hs-ov-head{display:flex;justify-content:space-between;align-items:center;gap:18px}.hs-ov-kicker{font-size:11px;letter-spacing:3px;color:#55e9df;font-weight:900}
 .hs-ov-head h1{font-size:clamp(24px,2.4vw,36px);margin:5px 0;color:#f1ffff}.hs-ov-head p{margin:0;color:#a7d6d2;font-size:13px}
@@ -959,7 +959,7 @@ body.hs-overview-mode{overflow:hidden}body.hs-overview-mode>.topbar,body.hs-over
   left:212px!important;right:0!important;width:calc(100vw - 212px)!important;
   padding:24px 26px 18px!important;box-sizing:border-box!important;
   align-items:stretch!important;overflow:hidden!important;
-  background:linear-gradient(90deg,rgba(0,10,16,.22),rgba(0,10,16,.10)),url('assets/dashboard-hs-overview.webp') center/cover no-repeat!important;
+  background:linear-gradient(90deg,rgba(0,10,16,.22),rgba(0,10,16,.10)),url('assets/hs-group-overview.png') center/cover no-repeat!important;
 }
 #hsOverview.show{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:16px!important}
 #hsOverview .hs-ov-head,#hsOverview .hs-ov-total,#hsOverview .hs-ov-sites,#hsOverview .hs-ov-bottom{width:100%!important;flex:none!important}
@@ -986,7 +986,7 @@ body.hs-djarum { background-image:linear-gradient(rgba(0,15,12,.28),rgba(0,15,12
 body.hs-tayo { background-image:linear-gradient(rgba(10,0,0,.28),rgba(10,0,0,.48)),url('./assets/tayo4d-bg-natal2026.webp') !important; background-position:center center !important; background-size:cover !important; background-repeat:no-repeat !important; background-attachment:fixed !important; }
 body.hs-bigo { background-image:linear-gradient(rgba(0,5,20,.28),rgba(0,5,20,.48)),url('./assets/bigo4d-bg-natal2026.webp') !important; background-position:center center !important; background-size:cover !important; background-repeat:no-repeat !important; background-attachment:fixed !important; }
 body.hs-ayu { background-image:linear-gradient(rgba(20,0,8,.28),rgba(20,0,8,.48)),url('./assets/ayutogel-bg-natal2026.webp') !important; background-position:center center !important; background-size:cover !important; background-repeat:no-repeat !important; background-attachment:fixed !important; }
-#hsOverview { background-image:linear-gradient(rgba(0,10,16,.18),rgba(0,10,16,.25)),url('./assets/dashboard-hs-overview.webp') !important; background-position:center center !important; background-size:cover !important; background-repeat:no-repeat !important; }
+#hsOverview { background-image:linear-gradient(rgba(0,10,16,.18),rgba(0,10,16,.25)),url('./assets/hs-group-overview.png') !important; background-position:center center !important; background-size:cover !important; background-repeat:no-repeat !important; }
 
 </style>
 </head>
